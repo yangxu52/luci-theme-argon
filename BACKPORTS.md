@@ -22,6 +22,10 @@ merge upstream `master` into this branch and do not add `ucode/` templates.
 - 21.02 `luci.mk` copies `htdocs/` directly and does not compile `less/`.
   Any fix that changes `less/` must also be mirrored into
   `htdocs/luci-static/argon/css/cascade.css` (or `dark.css`).
+- `lessc 4.2.0 --compress` reproduces the upstream v2.4.3 compiled CSS
+  byte-for-byte. Regenerate with:
+  `npx --yes -p less@4.2.0 lessc --compress less/cascade.less htdocs/luci-static/argon/css/cascade.css`
+  and the same for `less/dark.less` -> `css/dark.css`.
 - Keep `luasrc/view/themes/argon/*.htm`; never add `ucode/` templates or
   `menu-argon.js`-style modules that need modern LuCI JS.
 - 21.02 uses opkg (`USE_APK` is not set), so APK-only packaging changes do not apply.
@@ -35,11 +39,45 @@ merge upstream `master` into this branch and do not add `ucode/` templates.
 
 | Upstream commit | Version | Fork commit | Files synced | Note |
 |---|---|---|---|---|
-| `825ac9b` | pre-2.4.4 | `d528673` | `less/cascade.less` + compiled CSS (`e753d13`) | dynlist indicate drop target |
-| `fb8f021` | pre-2.4.4 | `9b630ce` | `less/cascade.less` (CSS already had `user-select:text`) | dynlist text select |
+| `825ac9b` | pre-2.4.4 | `d528673` | `less/cascade.less`; compiled CSS synced later via `e4cbe80` | dynlist indicate drop target |
+| `fb8f021` | pre-2.4.4 | `9b630ce` | `less/cascade.less`; compiled CSS already had `user-select:text` | dynlist text select |
 | `e4cbe80` | pre-2.4.4 | `0422b85` | `less/` + compiled CSS | select dropdown arrow and styling |
 
+### Done (batch A1–A3, filtered for v2.4.3 compatibility)
+
+| Upstream commit(s) | Fork commit | Notes |
+|---|---|---|
+| `136eb5d` | `a0ecfa3` | alert-message fade-in/fade-out transitions; 21.02 ui.js uses these classes |
+| `8689de2` + `82e143f` (dark login), `4534b26`, `2272a16`, `1055e79` | `369bd45` | dark login backdrop restructure, dark spinning icon, dark table-title background, sysupgrade dialog contrast/wrapping |
+| `fa0fbbc`, `9b2ac00`, `056e9b7`, `fe7b105`, `82e143f` (wireless part) | `6541a51` | dropdown arrow color, selected dropdown text (light+dark), empty network selectors, tooltip transform, wireless overflow/Safari |
+
+CSS for all new commits is regenerated from Less with lessc 4.2.0.
+
+### Reviewed but not applicable to v2.4.3
+
+These upstream fixes address regressions introduced by the post-v2.4.3 style
+refactor (e.g. fixed `#maincontent .alert-message` positioning), rely on CSS
+variables/components that do not exist in v2.4.3, or fix behavior v2.4.3
+already has. Do not port them without re-checking against the 21.02 DOM:
+
+- Alerts/notifications: `f0c72bd`, `b527ca0`, `8115f7d`, `c70ed6b`, `866bcd9`
+  (2.4.3 `.alert-message` is already static; the fixed-position rules these
+  commits repair were introduced later; `866bcd9` also targets newer package
+  manager pages)
+- Dark/login: `5364e03` (2.4.3 dark tables are intentionally borderless; the
+  white-line issue was introduced by the later cascade refactor), `540e0aa`
+  (2.4.3 has no `:focus-visible` outline rule on login inputs to remove)
+- Forms/ui: `b451cdb`, `131bcca`, `7048f74`, `972d65b`, `697beb7`, `06db78b`,
+  `2aa1727`, `8ef99f2`, `e3af446`, `cfba2d2`, `a496b6e` (target v2.4.4+/v3.x
+  CSS variables such as `--focus-ring`, `--field-gap`, `--radius-control` or
+  already-fixed rules/structures not present in v2.4.3)
+
 ### Queued: hand-port generic CSS/Less fixes
+
+> The lists below are the original candidate pool from before detailed
+> compatibility review. Entries already resolved are recorded in the Done and
+> "Reviewed but not applicable" sections above; use the lists as a starting
+> point for the remaining A4/B items only.
 
 These are UI fixes from upstream v2.4.4–v3.2.3 that mostly target generic
 LuCI pages. They cannot be cherry-picked for the most part because the Less
