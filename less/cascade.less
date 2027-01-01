@@ -2563,7 +2563,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   cursor: pointer;
   user-select: none;
   font-size: 0;
-  color: #8898aa;
   background-color: currentColor;
   mask-image: var(--dropdown-arrow-icon);
   mask-repeat: no-repeat;
@@ -2666,7 +2665,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 
 }
 
-.cbi-dropdown[empty] > ul > li,
 .cbi-dropdown[optional][open] > ul.dropdown > li[placeholder],
 .cbi-dropdown[multiple][open] > ul.dropdown > li > form {
   display: block;
@@ -3362,7 +3360,6 @@ span[data-tooltip] .label {
   padding: 0.5rem;
   opacity: 0;
   transition: opacity .25s ease-in;
-  transform: translate(-50%, 10%);
 }
 
 .cbi-tooltip-container:hover .cbi-tooltip:not(:empty) {
@@ -4986,4 +4983,31 @@ pre.command-output {
   min-height: 2.5rem;
   max-width: 100%;
   white-space: normal;
+}
+
+/* 21.02 backports: 9b2ac00 selected-dropdown text colors, 82e143f wireless Safari overflow */
+.cbi-dropdown.cbi-button-positive > ul > li[display="0"] {
+  color: #fff;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+  color: #000;
+}
+
+#cbi-wireless,
+#cbi-wireless *,
+#wifi_assoclist_table,
+#wifi_assoclist_table * {
+  overflow: visible !important;
+  max-height: none !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  clip-path: none !important;
+}
+
+#cbi-wireless,
+#wifi_assoclist_table {
+  height: auto !important;
+  min-height: 0 !important;
 }
