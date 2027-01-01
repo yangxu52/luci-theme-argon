@@ -4957,3 +4957,25 @@ pre.command-output {
   justify-content: center;
   font-size: .75em;
 }
+
+/* 21.02 backport: 136eb5d - alert message fade-in/fade-out transitions */
+.alert-message {
+  transition: opacity .4s ease;
+
+  &.fade-out {
+    opacity: 0;
+  }
+
+  &.fade-in {
+    animation: alert-message-fade-in .4s ease;
+  }
+}
+
+@keyframes alert-message-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
