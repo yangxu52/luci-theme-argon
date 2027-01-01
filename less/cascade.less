@@ -815,12 +815,17 @@ small {
         background-color: #fff;
       }
 
+      .table {
+        width: 100%;
+      }
+
       .settings-info {
         padding-top: 1em;
         padding-bottom: 1em;
 
         p span:nth-child(2) {
           max-height: 18.5px;
+          max-width: inherit;
           top: 4px;
         }
 
@@ -1566,14 +1571,16 @@ table > thead > tr > th,
   flex: 1 1 auto;
 }
 
-tr > td,
-tr > th,
-.tr > .td,
-.tr > .th,
-.cbi-section-table-row::before,
-#cbi-wireless > #wifi_assoclist_table > .tr:nth-child(2) {
-  border-top: thin solid #ddd;
-  padding: 1.1em 1.25rem;
+body:not([data-page="admin-dashboard"]) {
+  tr > td,
+  tr > th,
+  .tr > .td,
+  .tr > .th,
+  .cbi-section-table-row::before,
+  #cbi-wireless > #wifi_assoclist_table > .tr:nth-child(2) {
+    border-top: thin solid #ddd;
+    padding: 1.1em 1.25rem;
+  }
 }
 
 #cbi-wireless .td,
@@ -3565,6 +3572,10 @@ div[style*="display:grid;grid-template-columns:repeat"] {
     margin-left: 0 !important;
   }
 
+  .cbi-button.cbi-button-action.important {
+    align-self: flex-end;
+  }
+
 }
 
 [data-page="admin-system-poweroff"] {
@@ -3579,7 +3590,7 @@ div[style*="display:grid;grid-template-columns:repeat"] {
 [data-page="admin-system-poweroffdevice"] {
   .container {
     h2 {
-      margin: 0 0 1rem 0;
+      margin: 0;
     }
 
     h2 + p {
@@ -3590,6 +3601,10 @@ div[style*="display:grid;grid-template-columns:repeat"] {
     button + div {
       display: none;
     }
+  }
+
+  .btn.cbi-button.cbi-button-negative {
+    align-self: flex-end;
   }
 }
 
@@ -5010,4 +5025,41 @@ pre.command-output {
 #wifi_assoclist_table {
   height: auto !important;
   min-height: 0 !important;
+}
+
+/* 21.02 backports: A4 page fixes (85dba34, f2c7dcd, 8652e78) */
+.alert-message.spinning,
+.modal.alert-message.spinning {
+  position: relative;
+
+  &::before {
+    height: 16px;
+    width: 16px;
+    position: absolute;
+    top: 2rem;
+    left: 0.5rem;
+  }
+}
+
+[data-page="admin-status-channel_analysis"] [data-tab-title]:not([data-tab-active="true"]) {
+  display: block !important;
+  visibility: hidden;
+  padding: 0;
+}
+
+#mwan3-service-status {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: wrap;
+
+  > div.alert-message {
+    position: static;
+    transform: none;
+    z-index: auto;
+    height: auto;
+    min-height: 6rem;
+    max-width: calc(100% - 2rem);
+    overflow-wrap: anywhere;
+  }
 }
