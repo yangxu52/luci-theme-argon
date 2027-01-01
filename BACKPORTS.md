@@ -75,6 +75,7 @@ status-card rule is dormant (config page verified normal).
 | Fork commit | Change |
 |---|---|
 | `ef005a1` | `.spinning::before` uses `/luci-static/resources/icons/loading.gif` (21.02 ships loading.gif, not loading.svg; avoids 404); dark login footer text set to `#adb5bd` for readability |
+| `ebfdf99` | Exclude `.cbi-page-actions` and button-type `<input>` elements from `.control-group` input+button grouping, fixing joined 15.5rem-wide CBI Save & Apply/Save/Reset buttons (keeps opkg filter and password-reveal groups intact) |
 
 Note: browser checks under a hidden/occluded Chrome tab show slow view loading
 and a white dark-mode sidebar mid-transition. This is Chrome throttling
