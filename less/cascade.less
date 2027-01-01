@@ -5047,3 +5047,11 @@ pre.command-output {
     overflow-wrap: anywhere;
   }
 }
+
+/* 21.02 fix: autocore 21_ethinfo inline port grid has no horizontal inset;
+   match its unique inline track definition so it aligns with section headings. */
+.cbi-section div[style*="minmax(70px, 1fr)"] {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  box-sizing: border-box;
+}
