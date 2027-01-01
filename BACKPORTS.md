@@ -83,11 +83,16 @@ verified `gap:16px`, button widths 96/54/54px, all radii 4px.
 | `ef005a1` | `.spinning::before` uses `/luci-static/resources/icons/loading.gif` (21.02 ships loading.gif, not loading.svg; avoids 404); dark login footer text set to `#adb5bd` for readability |
 | `ebfdf99` | Exclude `.cbi-page-actions` and button-type `<input>` elements from `.control-group` input+button grouping, fixing joined 15.5rem-wide CBI Save & Apply/Save/Reset buttons (keeps opkg filter and password-reveal groups intact) |
 | `ef003ba` | Reverted the `82e143f` wireless overflow/transform/height overrides: they break the 21.02 wireless page layout (blank area). The dark-login portion of `82e143f` remains in `369bd45`. |
+| `a8e5765` | Added 1.25rem left/right padding to the autocore `21_ethinfo` overview port grid. Its inline `display: grid; ... grid-template-columns: repeat(...)` style contains whitespace, so the old compact-syntax selector did not match and the WAN/LAN ports touched the white section edge; target the unique inline `minmax(70px, 1fr)` track definition instead. |
 
 Note: browser checks under a hidden/occluded Chrome tab show slow view loading
 and a white dark-mode sidebar mid-transition. This is Chrome throttling
 `requestAnimationFrame` / CSS transitions in hidden tabs, not a theme bug;
 verify with the browser window visible.
+
+Ethernet-info grid verification (`a8e5765`, 1440x900): section left edge 228px;
+heading text and first WAN port both start at 248px; grid padding is 20px on
+both sides; no horizontal overflow and port block heights unchanged.
 
 ### Reviewed but not applicable to v2.4.3
 
