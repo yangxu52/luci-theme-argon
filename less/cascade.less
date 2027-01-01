@@ -1682,12 +1682,14 @@ body:not([data-page="admin-dashboard"]) {
   flex-wrap: wrap;
   gap: 1rem;
 
-  input {
+  /* 21.02 fix: only text-like inputs join with an adjacent button.
+     Never treat .cbi-page-actions button inputs as grouped inputs. */
+  input:not(.cbi-button):not([type="button"]):not([type="submit"]):not([type="reset"]) {
     border-right-width: 0;
     margin-right: 0;
   }
 
-  input + button {
+  &:not(.cbi-page-actions) input + button {
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
     margin-left: 0;
@@ -1695,9 +1697,9 @@ body:not([data-page="admin-dashboard"]) {
   }
 }
 
-.control-group:has(> input:first-child + .cbi-button){
+.control-group:not(.cbi-page-actions):has(> input:not(.cbi-button):not([type="button"]):not([type="submit"]):not([type="reset"]):first-child + .cbi-button) {
   gap: 0 !important;
-  input{
+  input {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     width: 15.5rem;
