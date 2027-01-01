@@ -69,6 +69,12 @@ Note: 21.02 `luci-app-mwan3` only exposes the config page (`/admin/network/mwan`
 `#mwan3-service-status` was not rendered on any 21.02 mwan3 route, so that
 status-card rule is dormant (config page verified normal).
 
+Follow-up after removing the `82e143f` wireless override and fixing `.control-group`:
+wireless page and interface-config modal verified normal (no blank block;
+`#cbi-wireless-wifi-device` back to `overflow:auto`); Passwall CBI action bar
+verified `gap:16px`, button widths 96/54/54px, all radii 4px.
+
+
 
 ### 21.02-specific fixes (not upstream commits)
 
