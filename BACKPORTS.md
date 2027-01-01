@@ -59,6 +59,16 @@ CSS for all new commits is regenerated from Less with lessc 4.2.0.
 |---|---|---|
 | `74ed2e6`, `0fe018d`, `b7b6528`, `1bfbbd6`, `85dba34`, `f2c7dcd`, `8652e78` | `1d88f76` | dashboard version wrapping, dashboard DNS table layout, dashboard DHCP table width, reboot/poweroff button alignment, modal spinning position, channel-analysis inactive tab width, mwan3 status cards |
 
+CDP verification (66d21d8): login light/dark OK; dark login footer is
+`rgb(173,181,189)`; overview auto-loads in ~1.1s with 7 sections in a visible
+window (the earlier spinner hang and white dark sidebar were Chrome hidden-tab
+throttling of rAF/CSS transitions, not theme bugs); dark sidebar is `#333`;
+`loading.gif` is 200 with no `loading.svg` request; no JS exceptions (only the
+known `X-Frame-Options` meta warning from keeping that tag for 21.02).
+Note: 21.02 `luci-app-mwan3` only exposes the config page (`/admin/network/mwan`);
+`#mwan3-service-status` was not rendered on any 21.02 mwan3 route, so that
+status-card rule is dormant (config page verified normal).
+
 
 ### 21.02-specific fixes (not upstream commits)
 
