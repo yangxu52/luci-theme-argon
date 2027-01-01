@@ -53,6 +53,17 @@ merge upstream `master` into this branch and do not add `ucode/` templates.
 
 CSS for all new commits is regenerated from Less with lessc 4.2.0.
 
+### 21.02-specific fixes (not upstream commits)
+
+| Fork commit | Change |
+|---|---|
+| `ef005a1` | `.spinning::before` uses `/luci-static/resources/icons/loading.gif` (21.02 ships loading.gif, not loading.svg; avoids 404); dark login footer text set to `#adb5bd` for readability |
+
+Note: browser checks under a hidden/occluded Chrome tab show slow view loading
+and a white dark-mode sidebar mid-transition. This is Chrome throttling
+`requestAnimationFrame` / CSS transitions in hidden tabs, not a theme bug;
+verify with the browser window visible.
+
 ### Reviewed but not applicable to v2.4.3
 
 These upstream fixes address regressions introduced by the post-v2.4.3 style
