@@ -4979,3 +4979,11 @@ pre.command-output {
     opacity: 1;
   }
 }
+
+/* 21.02 backport: 1055e79 - sysupgrade dialog button wrapping */
+[data-page="admin-system-flash"] .modal .btn {
+  height: auto;
+  min-height: 2.5rem;
+  max-width: 100%;
+  white-space: normal;
+}
