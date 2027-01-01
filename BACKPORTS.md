@@ -53,6 +53,13 @@ merge upstream `master` into this branch and do not add `ucode/` templates.
 
 CSS for all new commits is regenerated from Less with lessc 4.2.0.
 
+### Done (batch A4, filtered for v2.4.3 compatibility)
+
+| Upstream commit(s) | Fork commit | Notes |
+|---|---|---|
+| `74ed2e6`, `0fe018d`, `b7b6528`, `1bfbbd6`, `85dba34`, `f2c7dcd`, `8652e78` | `1d88f76` | dashboard version wrapping, dashboard DNS table layout, dashboard DHCP table width, reboot/poweroff button alignment, modal spinning position, channel-analysis inactive tab width, mwan3 status cards |
+
+
 ### 21.02-specific fixes (not upstream commits)
 
 | Fork commit | Change |
@@ -82,6 +89,10 @@ already has. Do not port them without re-checking against the 21.02 DOM:
   `2aa1727`, `8ef99f2`, `e3af446`, `cfba2d2`, `a496b6e` (target v2.4.4+/v3.x
   CSS variables such as `--focus-ring`, `--field-gap`, `--radius-control` or
   already-fixed rules/structures not present in v2.4.3)
+- Page-specific: `59cb650` (depends on an 82px width rule introduced later),
+  `d91c689` / `e1d5f5c` (target `.cbi-title` not present in 21.02 JS views),
+  `6945d29` (targets `#switch-vlan-view` absent in 21.02), `45a06e0` (3.x
+  dropdown component)
 
 ### Queued: hand-port generic CSS/Less fixes
 
