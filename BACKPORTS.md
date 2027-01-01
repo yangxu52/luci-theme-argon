@@ -49,7 +49,7 @@ merge upstream `master` into this branch and do not add `ucode/` templates.
 |---|---|---|
 | `136eb5d` | `a0ecfa3` | alert-message fade-in/fade-out transitions; 21.02 ui.js uses these classes |
 | `8689de2` + `82e143f` (dark login), `4534b26`, `2272a16`, `1055e79` | `369bd45` | dark login backdrop restructure, dark spinning icon, dark table-title background, sysupgrade dialog contrast/wrapping |
-| `fa0fbbc`, `9b2ac00`, `056e9b7`, `fe7b105`, `82e143f` (wireless part) | `6541a51` | dropdown arrow color, selected dropdown text (light+dark), empty network selectors, tooltip transform, wireless overflow/Safari |
+| `fa0fbbc`, `9b2ac00`, `056e9b7`, `fe7b105` | `6541a51` | dropdown arrow color, selected dropdown text (light+dark), empty network selectors, tooltip transform |
 
 CSS for all new commits is regenerated from Less with lessc 4.2.0.
 
@@ -76,6 +76,7 @@ status-card rule is dormant (config page verified normal).
 |---|---|
 | `ef005a1` | `.spinning::before` uses `/luci-static/resources/icons/loading.gif` (21.02 ships loading.gif, not loading.svg; avoids 404); dark login footer text set to `#adb5bd` for readability |
 | `ebfdf99` | Exclude `.cbi-page-actions` and button-type `<input>` elements from `.control-group` input+button grouping, fixing joined 15.5rem-wide CBI Save & Apply/Save/Reset buttons (keeps opkg filter and password-reveal groups intact) |
+| `ef003ba` | Reverted the `82e143f` wireless overflow/transform/height overrides: they break the 21.02 wireless page layout (blank area). The dark-login portion of `82e143f` remains in `369bd45`. |
 
 Note: browser checks under a hidden/occluded Chrome tab show slow view loading
 and a white dark-mode sidebar mid-transition. This is Chrome throttling
@@ -103,7 +104,8 @@ already has. Do not port them without re-checking against the 21.02 DOM:
 - Page-specific: `59cb650` (depends on an 82px width rule introduced later),
   `d91c689` / `e1d5f5c` (target `.cbi-title` not present in 21.02 JS views),
   `6945d29` (targets `#switch-vlan-view` absent in 21.02), `45a06e0` (3.x
-  dropdown component)
+  dropdown component), `82e143f` wireless overflow part (breaks 21.02 wireless
+  page layout; reverted in `ef003ba`)
 
 ### Queued: hand-port generic CSS/Less fixes
 
